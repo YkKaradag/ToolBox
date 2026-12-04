@@ -1,0 +1,17 @@
+{
+  "name": "YK360 Toolbox",
+  "short_name": "YK360 Tools",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1018",
+  "theme_color": "#10131d",
+  "description": "Ücretsiz, gizlilik odaklı dijital araç kutusu.",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

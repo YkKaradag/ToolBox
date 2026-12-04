@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="YK360 Toolbox — günlük işler için ücretsiz, hızlı ve gizlilik odaklı araç kutusu.">
+  <title>YK360 Toolbox</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="YK360 Toolbox ana sayfa">
+        <span class="brand-mark">Y</span><span>YK360 <b>TOOLBOX</b></span>
+      </a>
+      <p class="side-label">ÇALIŞMA ALANI</p>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Genel Bakış</button>
+      <p class="side-label">ARAÇLAR</p>
+      <button class="nav-item" data-view="text"><span>¶</span> Metin Araçları</button>
+      <button class="nav-item" data-view="developer"><span>{ }</span> Geliştirici Araçları</button>
+      <button class="nav-item" data-view="generator"><span>✧</span> Üreticiler</button>
+      <button class="nav-item" data-view="image"><span>▧</span> Görsel Araçları</button>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><div><b>Yerel çalışma</b><small>Verilerin cihazından çıkmaz.</small></div></div>
+        <small class="version">YK360 Toolbox · v1.0.0</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">Y</span> YK360 Toolbox</div>
+        <div class="breadcrumb">Çalışma Alanı <span>/</span> <b id="crumb">Genel Bakış</b></div>
+        <div class="top-actions"><span class="local-pill"><i></i> Çevrimdışı hazır</span></div>
+      </header>
+
+      <section id="home-view" class="view active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">GÜNLÜK DİJİTAL ARAÇ KUTUN</p>
+            <h1>İşlerini daha <span>kolay</span> hallet.</h1>
+            <p class="hero-copy">İhtiyacın olan küçük ama güçlü araçlar tek yerde. Ücretsiz, hızlı ve hesabına gerek yok.</p>
+            <label class="search-wrap"><span>⌕</span><input id="tool-search" type="search" placeholder="Bir araç ara... (örn. JSON, QR, metin)" autocomplete="off"><kbd>/</kbd></label>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orbit-card card-a">⌘</div><div class="orbit-card card-b">{ }</div><div class="orbit-card card-c">✧</div><div class="orbit-core">Y<span>360</span></div></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">HIZLI ERİŞİM</p><h2>Popüler araçlar</h2></div><span class="muted">İhtiyacını seç ve hemen kullan</span></div>
+        <div class="tool-grid" id="home-tools">
+          <button class="tool-card" data-open="text"><span class="tool-icon purple">¶</span><span class="tool-title">Metin düzenleyici</span><span class="tool-desc">Büyük/küçük harf, kelime ve karakter sayımı.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-open="json"><span class="tool-icon blue">{ }</span><span class="tool-title">JSON biçimlendirici</span><span class="tool-desc">JSON verilerini düzenle ve doğrula.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-open="password"><span class="tool-icon green">⌑</span><span class="tool-title">Şifre oluşturucu</span><span class="tool-desc">Güçlü ve rastgele şifreler üret.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-open="qr"><span class="tool-icon orange">▦</span><span class="tool-title">QR kod oluşturucu</span><span class="tool-desc">Metin veya bağlantı için QR kod üret.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-open="url"><span class="tool-icon pink">↗</span><span class="tool-title">URL dönüştürücü</span><span class="tool-desc">URL metnini kodla veya çöz.</span><span class="tool-arrow">↗</span></button>
+          <button class="tool-card" data-open="image"><span class="tool-icon cyan">▧</span><span class="tool-title">Görsel sıkıştırıcı</span><span class="tool-desc">Görsellerin boyutunu tarayıcıda küçült.</span><span class="tool-arrow">↗</span></button>
+        </div>
+        <div class="bottom-info"><span>✦</span><div><b>Gizlilik öncelikli tasarım</b><p>Araçlar mümkün olduğunca tarayıcında çalışır. Yazdığın metinler herhangi bir sunucuya gönderilmez.</p></div></div>
+      </section>
+
+      <section id="text-view" class="view">
+        <div class="page-heading"><p class="eyebrow">METİN ARAÇLARI</p><h1>Metin düzenleyici</h1><p>Metnini dönüştür, analiz et ve tek tıkla kopyala.</p></div>
+        <div class="workspace">
+          <div class="panel"><div class="panel-head"><b>Metin alanı</b><button class="text-button" id="clear-text">Temizle</button></div><textarea id="text-input" rows="10" placeholder="Metnini buraya yaz veya yapıştır..."></textarea><div class="stats"><span><b id="char-count">0</b> karakter</span><span><b id="word-count">0</b> kelime</span><span><b id="line-count">0</b> satır</span></div></div>
+          <div class="panel"><div class="panel-head"><b>Dönüştürme işlemleri</b></div><div class="action-grid"><button data-text="upper">BÜYÜK HARF</button><button data-text="lower">küçük harf</button><button data-text="title">Başlık Biçimi</button><button data-text="sentence">Cümle biçimi</button><button data-text="trim">Boşlukları temizle</button><button data-text="reverse">Metni ters çevir</button></div><button class="primary full" id="copy-text">Metni kopyala <span>↗</span></button><p class="hint" id="text-status" aria-live="polite"></p></div>
+        </div>
+      </section>
+
+      <section id="developer-view" class="view">
+        <div class="page-heading"><p class="eyebrow">GELİŞTİRİCİ ARAÇLARI</p><h1>Geliştirici araçları</h1><p>Verileri hızlıca biçimlendir ve dönüştür.</p></div>
+        <div class="panel">
+          <div class="panel-head"><b>JSON biçimlendirici ve doğrulayıcı</b><div class="inline-actions"><button class="text-button" id="json-minify">Sıkıştır</button><button class="text-button" id="json-format">Biçimlendir</button></div></div>
+          <textarea id="json-input" rows="12" spellcheck="false" placeholder='{"proje":"YK360","aktif":true}'></textarea>
+          <div class="panel-foot"><span id="json-status" aria-live="polite">JSON verini gir.</span><button class="primary" id="json-copy">Sonucu kopyala</button></div>
+        </div>
+        <div class="panel url-panel"><div class="panel-head"><b>URL kodla / çöz</b></div><textarea id="url-input" rows="4" placeholder="URL veya metin gir..."></textarea><div class="action-grid two"><button id="url-encode">URL kodla</button><button id="url-decode">URL çöz</button></div><div class="panel-foot"><span id="url-status" aria-live="polite"></span><button class="primary" id="url-copy">Kopyala</button></div></div>
+      </section>
+
+      <section id="generator-view" class="view">
+        <div class="page-heading"><p class="eyebrow">ÜRETİCİLER</p><h1>Şifre oluşturucu</h1><p>Güçlü, rastgele şifreler üret. Şifreler cihazında oluşturulur.</p></div>
+        <div class="panel generator-panel">
+          <div class="panel-head"><b>Şifre ayarları</b><span class="secure-label">● Cihazında oluşturulur</span></div>
+          <div class="range-row"><label for="pass-length">Şifre uzunluğu</label><strong id="length-value">20</strong></div><input id="pass-length" type="range" min="8" max="64" value="20">
+          <div class="checks"><label><input id="inc-upper" type="checkbox" checked> Büyük harf (A-Z)</label><label><input id="inc-lower" type="checkbox" checked> Küçük harf (a-z)</label><label><input id="inc-number" type="checkbox" checked> Sayılar (0-9)</label><label><input id="inc-symbol" type="checkbox" checked> Semboller (!@#...)</label></div>
+          <button class="primary full" id="generate-password">Yeni şifre oluştur ↻</button>
+          <div class="password-output"><code id="password-output">Şifren burada görünecek</code><button id="copy-password" aria-label="Şifreyi kopyala">▢</button></div><p class="hint" id="password-status" aria-live="polite"></p>
+        </div>
+        <div class="panel qr-panel"><div class="panel-head"><b>QR kod oluşturucu</b><span class="muted">Metin veya bağlantı</span></div><input id="qr-input" class="field" placeholder="https://example.com"><button class="primary full" id="make-qr">QR kod oluştur</button><div id="qr-result" class="qr-result"><span>QR kod burada görünecek</span></div><p class="hint">QR oluşturma için internet bağlantısı gerekir; içerik üçüncü taraf QR servisine gönderilir.</p></div>
+      </section>
+
+      <section id="image-view" class="view">
+        <div class="page-heading"><p class="eyebrow">GÖRSEL ARAÇLARI</p><h1>Görsel sıkıştırıcı</h1><p>JPG, PNG veya WebP görsellerini tarayıcında yeniden boyutlandırıp sıkıştır.</p></div>
+        <div class="panel image-panel">
+          <label class="dropzone" for="image-file"><span class="upload-icon">↑</span><b>Görsel seç veya buraya tıkla</b><small>JPG, PNG veya WebP · Maksimum 20 MB</small><input type="file" id="image-file" accept="image/jpeg,image/png,image/webp"></label>
+          <div id="image-controls" hidden><div class="image-preview"><img id="image-preview" alt="Seçilen görsel önizlemesi"></div><div class="range-row"><label for="quality">Kalite</label><strong id="quality-value">80%</strong></div><input id="quality" type="range" min="10" max="100" value="80"><div class="range-row"><label for="max-width">Maksimum genişlik</label><strong id="width-value">1600 px</strong></div><input id="max-width" type="range" min="320" max="2400" step="80" value="1600"><button class="primary full" id="compress-image">Görseli sıkıştır</button><p class="hint" id="image-status" aria-live="polite"></p><a class="download-link" id="image-download" hidden download="yk360-compressed.webp">Sıkıştırılmış görseli indir ↓</a></div>
+        </div>
+      </section>
+      <footer>YK360 Toolbox <span>·</span> Açık kaynak ruhuyla geliştirildi <span>·</span> <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
